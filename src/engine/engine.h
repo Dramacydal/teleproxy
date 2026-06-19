@@ -119,6 +119,7 @@ typedef struct {
 
 typedef struct {
   struct in_addr settings_addr;
+  int settings_addr_set;  /* 1 when an explicit bind address was configured */
   int do_not_open_port;
   int epoll_wait_timeout;
   int sfd;

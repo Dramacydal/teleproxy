@@ -209,6 +209,7 @@ static int f_parse_option_net (int val) {
           kprintf ("Can not convert '%s' to ip addr: %m\n", optarg);
           exit (4);
         }
+        E->settings_addr_set = 1;
       }
       break;
     default:

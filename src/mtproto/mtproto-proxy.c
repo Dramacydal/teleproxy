@@ -1198,7 +1198,7 @@ static double drain_sweep_gw (void *unused) {
 }
 
 void mtfront_pre_loop (void) {
-  int i, enable_ipv6 = (ipv6_enabled && !engine_state->settings_addr.s_addr) ? SM_IPV6 : 0;
+  int i, enable_ipv6 = (ipv6_enabled && !engine_state->settings_addr_set) ? SM_IPV6 : 0;
   if (domain_count == 0) {
     tcp_maximize_buffers = 1;
     if (window_clamp == 0) {
@@ -1678,11 +1678,12 @@ void mtfront_pre_init (void) {
     if (toml_cfg.stats_port > 0 && engine_state->port <= 0) {
       engine_state->port = toml_cfg.stats_port;
     }
-    if (toml_cfg.bind[0] && !engine_state->settings_addr.s_addr) {
+    if (toml_cfg.bind[0] && !engine_state->settings_addr_set) {
       if (inet_pton (AF_INET, toml_cfg.bind, &engine_state->settings_addr) != 1) {
         kprintf ("config error: invalid bind address '%s'\n", toml_cfg.bind);
         exit (1);
       }
+      engine_state->settings_addr_set = 1;
     }
     if (toml_cfg.socks5[0] && !socks5_is_enabled ()) {
       if (socks5_set_proxy (toml_cfg.socks5) < 0) {
@@ -1770,7 +1771,7 @@ void mtfront_pre_init (void) {
       ipv6_enabled = 1;
     }
   }
-  int i, enable_ipv6 = (ipv6_enabled && !engine_state->settings_addr.s_addr) ? SM_IPV6 : 0;
+  int i, enable_ipv6 = (ipv6_enabled && !engine_state->settings_addr_set) ? SM_IPV6 : 0;
   if (ipv6_enabled && !enable_ipv6) {
     vkprintf (0, "--address specifies an IPv4 bind address; keeping IPv4 listener (outbound IPv6 still active)\n");
   }
