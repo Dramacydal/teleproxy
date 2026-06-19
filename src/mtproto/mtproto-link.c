@@ -115,10 +115,10 @@ int cmd_link (int argc, char *argv[]) {
     return 2;
   }
 
-  /* Build the t.me proxy URL */
+  /* Build the tg:// proxy URL */
   char url[2048];
   snprintf (url, sizeof (url),
-            "https://t.me/proxy?server=%s&port=%s&secret=%s", server, port,
+            "tg://proxy?server=%s&port=%s&secret=%s", server, port,
             secret);
 
   /* Print text link (with optional label suffix) */
